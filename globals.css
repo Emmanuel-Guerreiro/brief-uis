@@ -1,0 +1,308 @@
+/* Typography imports for themes (using Syne + Manrope for maximalist) - must be first */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="modern"] {
+  --bg: #f7f4ec;
+  --ink: #1b1b1b;
+  --ink-soft: #4f4b42;
+  --accent: #b95529;
+  --accent-2: #177e89;
+  --card: rgba(255, 255, 255, 0.72);
+  --stroke: rgba(27, 27, 27, 0.16);
+  --shadow: 0 24px 48px rgba(30, 24, 16, 0.14);
+  --font-display: "Didot", "Bodoni MT", "Times New Roman", serif;
+  --font-body: "Avenir Next", "Trebuchet MS", sans-serif;
+}
+
+[data-theme="minimalist"] {
+  --bg: #fafafa;
+  --ink: #111;
+  --ink-soft: #666;
+  --accent: #333;
+  --accent-2: #555;
+  --card: #fff;
+  --stroke: rgba(0, 0, 0, 0.1);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --font-display: ui-sans-serif, system-ui, sans-serif;
+  --font-body: ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-theme="maximalist"] {
+  --bg: #0b0b0b; /* rich black */
+  --ink: #f5f2e6; /* cream text */
+  --ink-soft: #b3afa0;
+  --accent: #3b52f6; /* electric blue */
+  --accent-2: #f3af3d; /* warm yellow/orange */
+  --card: #111111;
+  --stroke: #f5f2e6;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+}
+
+[data-theme="jimmy"] {
+  --bg: #f5f0e6; /* soft cream */
+  --ink: #2b213a; /* deep purple/navy */
+  --ink-soft: #7a6d8c;
+  --accent: #e94a73; /* vibrant pink */
+  --accent-2: #f3cc62; /* warm yellow */
+  --card: #ffffff;
+  --stroke: rgba(17, 9, 36, 0.12);
+  --shadow: 0 18px 40px rgba(26, 15, 54, 0.16);
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+[data-theme="modern"] {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(185, 85, 41, 0.25), transparent 40%),
+    radial-gradient(circle at 84% 8%, rgba(23, 126, 137, 0.2), transparent 36%),
+    linear-gradient(140deg, #f7f4ec 0%, #ece6d8 38%, #f7f4ec 100%);
+  background-attachment: fixed;
+}
+
+[data-theme="minimalist"] {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+[data-theme="maximalist"] {
+  min-height: 100vh;
+  background: #0b0b0b;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), serif;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.shell {
+  width: min(1100px, 92vw);
+  margin: 48px auto;
+  padding: 32px;
+  border: 1px solid var(--stroke);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(7px);
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .grid.two {
+    grid-template-columns: 1fr;
+  }
+
+  .shell {
+    margin: 20px auto;
+    padding: 18px;
+  }
+}
+
+.label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+input,
+textarea,
+button,
+select {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff7f1;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button.ghost {
+  background: rgba(27, 27, 27, 0.06);
+  color: var(--ink);
+}
+
+button.alt {
+  background: var(--accent-2);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  margin: 0 8px 8px 0;
+}
+
+.card {
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.track-title {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.track-subtitle {
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.flow-fade {
+  animation: rise 420ms ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* High-impact entrance animations for workflow steps */
+.animate-in {
+  animation-name: step-enter;
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.animate-in-up {
+  animation-name: step-enter-up;
+  animation-duration: 720ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+[data-theme="jimmy"] .animate-in,
+[data-theme="jimmy"] .animate-in-up {
+  animation-name: jimmy-bounce-enter;
+}
+
+.stagger-1 {
+  animation-delay: 90ms;
+}
+
+.stagger-2 {
+  animation-delay: 180ms;
+}
+
+.stagger-3 {
+  animation-delay: 270ms;
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes step-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes jimmy-bounce-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.error {
+  color: #a01919;
+  font-size: 14px;
+}
